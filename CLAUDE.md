@@ -171,7 +171,7 @@ Use this copy as written. Typographic apostrophes and quotes. Never use em dashe
 7. Newsletter (`#newsletter`): title "FIRST TO KNOW.", gold line "New music and show dates, before anyone else." Email field + "Sign up". Same copy everywhere the signup appears (except the /shows empty state's inline "Get them first.").
 
 Section titles are statements, not category words. Nav labels stay Shows, Music, Live, Shop, Newsletter, Booking.
-8. Footer (every page): small wordmark, the social icon row, "Booking: contact@granttheband.com", "Merch: shop.granttheband.com" (links to the store), "Get the dates first" (to the signup on the page, `/#newsletter` from /book), photo credits, "© 2026 GRANT the band", GTB monogram. No location line. Every footer link is a 44px target.
+8. Footer (every page): small wordmark, the social icon row, "Booking: contact@granttheband.com", "Merch: shop.granttheband.com" (links to the store), "Press: NYS Music, December 2026" (from `pressLinks` in `site.ts`, newest first, more outlets stack under the first, aligned after "Press:"; outlet and month as the link text, the headline for screen readers, new tab; no pull quotes, no outlet logos unless supplied), "Get the dates first" (to the signup on the page, `/#newsletter` from /book), photo credits, "© 2026 GRANT the band", GTB monogram. No location line. Every footer link is a 44px target.
 
 Social icons (`SocialIcons.astro`, footer and phone menu): one monoline set drawn in the component (Instagram, Facebook, Spotify, YouTube, TikTok; Facebook's label is "GRANT the band on Facebook"), 24px icons in 44px targets, each `aria-label`led with the platform name, cream (gold on hover).
 

@@ -222,6 +222,24 @@ export const press: PressQuote[] = [
   },
 ];
 
+// Footer "Press" (every page with the site footer): outlet and month as the link text, the
+// headline for screen readers. Newest first; add an entry to list more. No pull quotes here
+// (quotes live in `press` on /book) and no outlet logos unless the outlet supplies one.
+export type PressLink = {
+  outlet: string; // "NYS Music"
+  date: string; // "December 2026"
+  headline: string; // the article's own headline, read by screen readers
+  url: string;
+};
+export const pressLinks: PressLink[] = [
+  {
+    outlet: 'NYS Music',
+    date: 'December 2026',
+    headline: 'GRANT the band to Perform in Huntington and Amagansett Following “Meroke Lane” EP',
+    url: 'https://nysmusic.com/2026/12/07/grant-the-band-to-perform-in-huntington-and-amagansett-following-meroke-lane-ep/',
+  },
+];
+
 // /book "Played", in this order. Only the residency carries dates, as a small gold second line.
 export const venuesPlayed: { name: string; note?: string }[] = [
   { name: 'The Stephen Talkhouse' },
