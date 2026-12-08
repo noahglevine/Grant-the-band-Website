@@ -2,7 +2,7 @@
 import Wordmark from './Wordmark.astro';
 import BookingEmail from './BookingEmail.astro';
 import SocialIcons from './SocialIcons.astro';
-import { shopUrl, monogram, creditsInUse, bookingEmail } from '../data/site';
+import { shopUrl, monogram, creditsInUse, bookingEmail, pressLinks } from '../data/site';
 
 interface Props {
   // The newsletter signup: on the page where there is one, else home's (/book has none).
@@ -19,6 +19,20 @@ const credits = creditsInUse();
     <div class="lines">
       {bookingEmail && <p>Booking: <BookingEmail /></p>}
       <p>Merch: <a href={shopUrl} rel="noopener">shop.granttheband.com</a></p>
+      {pressLinks.length > 0 && (
+        <div class="press">
+          <span id="footer-press">Press:</span>
+          <ul role="list" aria-labelledby="footer-press">
+            {pressLinks.map((p) => (
+              <li>
+                <a href={p.url} target="_blank" rel="noopener">
+                  {p.outlet}, {p.date}<span class="visually-hidden">: {p.headline} (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p><a class="signup-link" href={signupHref}>Get the dates first</a></p>
       {credits.length > 0 && (
         <p>
@@ -63,8 +77,32 @@ const credits = creditsInUse();
     color: var(--gold);
     text-underline-offset: 4px;
   }
-  .lines p {
+  .lines p,
+  .press {
     padding-block: 10px;
+  }
+  /* Press reads like the lines around it ("Press: NYS Music, December 2026"). More outlets
+     stack under the first, aligned after the label. */
+  .press {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.3em;
+    align-items: baseline;
+    color: var(--cream);
+    font-size: var(--fs-small);
+  }
+  /* 20px between outlets, like the 10px + 10px between footer lines, so the 44px link
+     targets don't overlap. */
+  .press ul {
+    display: grid;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .press li {
+    margin: 0;
+    padding: 0;
   }
   .signup-link {
     font-weight: 500;
