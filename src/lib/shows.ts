@@ -6,8 +6,11 @@ export type Show = {
   venue: string;
   town: string; // "Amagansett, NY"
   address?: string; // street address, "396 New York Ave"
-  url: string;
-  ticketsSoon?: boolean; // no ticket link yet: says "Tickets coming soon" until url is set
+  url: string; // the venue's event page: the quiet "Details" link
+  tickets?: string; // ticket link: the gold "Get tickets" button (and the home hero's first button)
+  price?: string; // listed ticket price in USD, "28.81": search data only, never shown
+  doors?: string; // HH:MM, 24h: the ticket's DOORS line when set
+  ticketsSoon?: boolean; // no ticket link yet: says "Tickets coming soon" until tickets is set
   endTime?: string; // HH:MM, 24h, optional
   sample?: boolean; // deploy-preview sample: date unknown, never on production
 };
@@ -35,6 +38,12 @@ export function upcomingShows(now = new Date()): Show[] {
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   if (real.length === 0 && process.env.CONTEXT === 'deploy-preview') return PREVIEW_SAMPLES;
   return real;
+}
+
+// The next real show with a ticket link: the home hero's first button points at it until the
+// show has passed (the first build after its date drops it, and the hero goes back to Shows).
+export function nextTicketedShow(now = new Date()): Show | undefined {
+  return upcomingShows(now).find((s) => !s.sample && s.tickets);
 }
 
 function asUtcNoon(date: string): Date {
@@ -161,6 +170,17 @@ export function musicEventJsonLd(show: Show, siteUrl: string) {
     },
     image: [`${siteUrl}/og/home.png`],
     performer: { '@type': 'MusicGroup', name: 'GRANT the band', url: siteUrl },
+    ...(show.doors ? { doorTime: `${show.date}T${show.doors}:00${nyOffset(show.date, show.doors)}` } : {}),
+    ...(show.tickets
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: show.tickets,
+            ...(show.price ? { price: show.price, priceCurrency: 'USD' } : {}),
+            availability: 'https://schema.org/InStock',
+          },
+        }
+      : {}),
     url: show.url || `${siteUrl}/shows`,
   };
 }
