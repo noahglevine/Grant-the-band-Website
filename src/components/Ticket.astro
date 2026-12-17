@@ -17,11 +17,15 @@ const [, mm, dd] = show.sample ? ['', '', ''] : show.date.split('-');
 const dateText = d ? `${d.weekday} ${d.month} ${d.day}` : '[Date]';
 const dateLong = d ? d.long : 'date to be announced';
 const time = formatSet(show);
-const href = show.url && utm ? `${show.url}${show.url.includes('?') ? '&' : '?'}${utm}` : show.url;
+const doors = show.doors ? formatSet({ ...show, time: show.doors, endTime: undefined }) : '';
+const tag = (u: string | undefined) => (u && utm ? `${u}${u.includes('?') ? '&' : '?'}${utm}` : u);
+const href = tag(show.url);
+const tickets = show.sample ? undefined : tag(show.tickets);
+const when = doors ? `doors ${doors}, music ${time}` : time;
 ---
 
 <li class="ticket-item" id={show.sample ? undefined : showSlug(show)}>
-  <article class="ticket" tabindex={focusable ? 0 : undefined} aria-label={`GRANT the band live at ${show.venue}, ${show.town}, ${dateLong}${time ? `, ${time}` : ''}`}>
+  <article class="ticket" tabindex={focusable ? 0 : undefined} aria-label={`GRANT the band live at ${show.venue}, ${show.town}, ${dateLong}${when ? `, ${when}` : ''}`}>
     <div class="main">
       <div class="top" aria-hidden="true">
         <span>GRANT the band</span>
@@ -34,6 +38,12 @@ const href = show.url && utm ? `${show.url}${show.url.includes('?') ? '&' : '?'}
           <dt>Date</dt>
           <dd>{d ? <time datetime={show.date}>{dateText}</time> : dateText}</dd>
         </div>
+        {doors && (
+          <div>
+            <dt>Doors</dt>
+            <dd>{doors}</dd>
+          </div>
+        )}
         {time && (
           <div>
             <dt>Set</dt>
@@ -52,12 +62,17 @@ const href = show.url && utm ? `${show.url}${show.url.includes('?') ? '&' : '?'}
       <span class="no">No. {d ? `${mm}${dd}` : '[MMDD]'}</span>
     </div>
   </article>
+  {tickets && (
+    <a class="btn btn--primary buy" href={tickets} target="_blank" rel="noopener">
+      Get tickets<span class="visually-hidden">: {show.venue}, {dateLong} (opens in a new tab)</span>
+    </a>
+  )}
   {!show.sample && (
     <p class="actions">
       <a href={directionsUrl(show)} target="_blank" rel="noopener">Directions<span class="visually-hidden"> to {show.venue}</span></a>
       <a href={calendarPath(show)}>Add to calendar<span class="visually-hidden">: {show.venue}, {dateLong}</span></a>
       {href && <a href={href} rel="noopener">Details<span class="visually-hidden">: {show.venue}, {dateLong}</span></a>}
-      {!href && show.ticketsSoon && <span class="soon">Tickets coming soon</span>}
+      {!tickets && show.ticketsSoon && <span class="soon">Tickets coming soon</span>}
     </p>
   )}
 </li>
@@ -180,6 +195,10 @@ const href = show.url && utm ? `${show.url}${show.url.includes('?') ? '&' : '?'}
 
   /* Small text links under the ticket: Directions · Add to calendar (· Details). */
   /* Quiet gold text links: 15px on phones, 16px from 900px; every link is a 44px tap target. */
+  /* "Get tickets": the page's primary button, under the ticket, ahead of the quiet links. */
+  .buy {
+    margin-top: 18px;
+  }
   .actions {
     display: flex;
     flex-wrap: wrap;

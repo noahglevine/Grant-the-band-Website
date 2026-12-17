@@ -40,16 +40,18 @@ Conversions, in priority order:
 
 ```json
 [
-  { "date": "2026-12-05", "time": "20:00", "venue": "The Stephen Talkhouse", "address": "161 Main St", "town": "Amagansett, NY", "url": "" }
+  { "date": "2027-02-27", "doors": "19:30", "time": "20:00", "venue": "The Stephen Talkhouse", "address": "161 Main St", "town": "Amagansett, NY", "url": "<venue event page>", "tickets": "<ticket page>", "price": "28.81" }
 ]
 ```
+
+- `time` is when the music starts (the ticket's SET). `doors` (optional) adds a DOORS line before SET. `tickets` (optional) is the ticket link: a gold primary "Get tickets" button under the ticket (new tab, UTM on /now) and the MusicEvent `offers.url`. `price` (optional, USD) goes in `offers` only, never on the page. `url` stays the quiet "Details" link (the venue's event page).
 
 - Upcoming shows only (date >= build date), sorted ascending, on `/shows` and home.
 - Home shows section renders ONLY when there are upcoming dates. When empty, omit it entirely.
 - `/shows` with no upcoming dates: "No dates announced." plus an inline email signup "Get them first."
 - `address` is the street address (optional). Nag’s Head Ale House is "396 New York Ave" (confirmed).
-- Generate schema.org `MusicEvent` JSON-LD for each upcoming show (home when shown, and `/shows`), with `streetAddress` (when set) and `image` (`og/home.png`).
-- Under every ticket (/, /shows, /now): small quiet gold text links (15px phone, 16px desktop, 44px tap height) "Directions" (Google Maps search for venue + address + town, new tab) and "Add to calendar" (`/calendar/<date>-<venue>.ics`, built per upcoming show by `src/pages/calendar/[slug].ics.ts`: title "GRANT the band at <venue>", start = date/time, 3h, location = venue + address + town; served as `text/calendar` via `netlify.toml`). "Details" joins them only when `url` is set. A show with `"ticketsSoon": true` and no `url` ends the row with plain gold text "Tickets coming soon" (not a link) until the ticket link is set. No price or door info. Preview sample tickets get no links.
+- Generate schema.org `MusicEvent` JSON-LD for each upcoming show (home when shown, and `/shows`), with `streetAddress` (when set), `image` (`og/home.png`), `doorTime` (when `doors` is set) and `offers` (url, price, USD, InStock) when `tickets` is set.
+- Under every ticket (/, /shows, /now): small quiet gold text links (15px phone, 16px desktop, 44px tap height) "Directions" (Google Maps search for venue + address + town, new tab) and "Add to calendar" (`/calendar/<date>-<venue>.ics`, built per upcoming show by `src/pages/calendar/[slug].ics.ts`: title "GRANT the band at <venue>", start = date/time, 3h, location = venue + address + town; served as `text/calendar` via `netlify.toml`). "Details" joins them only when `url` is set. A show with `"ticketsSoon": true` and no `tickets` ends the row with plain gold text "Tickets coming soon" (not a link) until the ticket link is set. Never a price on the page; doors only as the ticket's DOORS line. Preview sample tickets get no links.
 - `/now` shows the next show in a single row, or hides the row if none.
 
 `src/data/now.json` holds the /now top card: `{ "title": "", "url": "", "poster": "" }`. Updated weekly to match the latest Instagram post.
@@ -154,7 +156,7 @@ Use this copy as written. Typographic apostrophes and quotes. Never use em dashe
    - Phones: the content block is anchored to the bottom, left-aligned, logo just above the buttons. On tall phones (9:16 or narrower) the media layer is lifted 10% (ceiling only) so the jump clears the text.
    - The logo is the H1.
    - Below: gold label "MEROKE LANE", then "OUT EVERYWHERE".
-   - Buttons: "Shows" (to `/shows`) is the one primary (gold) button at every size, then "Listen" (to Meroke Lane on Spotify) as secondary (outline). Phones (<600px): no Listen in the hero (Shows + the song pill). Tablets (upright iPads included) and desktop show Shows + Listen.
+   - Buttons: "Shows" (to `/shows`) is the one primary (gold) button at every size, except while an upcoming show has `tickets`: then that slot is "Get tickets · <Feb 27>" straight to the ticket page (new tab), and the first build after the show puts "Shows" back (W13, Talkhouse until 2/27/27), then "Listen" (to Meroke Lane on Spotify) as secondary (outline). Phones (<600px): no Listen in the hero (Shows + the song pill). Tablets (upright iPads included) and desktop show Shows + Listen.
    - The loop downloads one file only: `hero-phone.mp4` on portrait screens, `hero-desktop.mp4` otherwise. Reduced motion, Save-Data and `prefers-reduced-data` get the poster and no video.
    - Song button: its own row under Listen / Shows (a 44px pill, 16px label, cream outline on a translucent night fill; lighter than the page buttons), reading ▶ Play “Man on a Train” (the ▶ is an inline SVG, not an emoji). On tap it plays `public/audio/hero-song.mp3` (`preload="none"`: nothing is fetched until the tap) over the muted loop, which keeps playing. While it plays the button reads "Pause". When the excerpt ends it becomes a link, "Hear the full song on Spotify", to the track (`links.manOnATrainSpotify`, https://open.spotify.com/track/3Qhvz4YM1P0mKKuur6SoIG), opening in a new tab.
    - The song button renders only once `hero-song.mp3` exists. Until then previews show a placeholder and production shows nothing. No video swap: the hero never replaces the loop.

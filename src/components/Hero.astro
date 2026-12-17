@@ -5,6 +5,7 @@ import Wordmark from './Wordmark.astro';
 import ListenButton from './ListenButton.astro';
 import { hero, links } from '../data/site';
 import { showPlaceholders } from '../lib/env';
+import { nextTicketedShow, formatDateParts } from '../lib/shows';
 
 // Use each loop only if its file is in public/. Until then the posters carry the hero.
 const exists = (p: string) => fs.existsSync(path.join(process.cwd(), 'public', p));
@@ -16,6 +17,10 @@ const song = exists(hero.song) ? hero.song : null;
 const playIcon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const desk = hero.posterDesktop;
 const phone = hero.posterPhone;
+// While a show has tickets on sale, the hero's one primary button sells it ("Get tickets ·
+// Feb 27", straight to the ticket page). The first build after the show puts Shows back.
+const ticketed = nextTicketedShow();
+const ticketDate = ticketed ? formatDateParts(ticketed.date) : null;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -49,7 +54,13 @@ const phone = hero.posterPhone;
       <span class="out display">Out everywhere</span>
     </p>
     <div class="btn-row">
-      <a class="btn btn--primary hero-shows" href="/shows">Shows</a>
+      {ticketed && ticketDate ? (
+        <a class="btn btn--primary hero-shows" href={ticketed.tickets} target="_blank" rel="noopener">
+          Get tickets · {ticketDate.month} {ticketDate.day}<span class="visually-hidden">: GRANT the band at {ticketed.venue}, {ticketDate.long} (opens in a new tab)</span>
+        </a>
+      ) : (
+        <a class="btn btn--primary hero-shows" href="/shows">Shows</a>
+      )}
       <ListenButton class="hero-listen" variant="secondary" />
     </div>
     {song ? (
@@ -216,7 +227,7 @@ const phone = hero.posterPhone;
   .btn-row {
     margin-top: 18px;
   }
-  /* Shows is the one primary action at every size. Phones: no Listen in the hero (the Music
+  /* Shows (or, while a show has tickets on sale, Get tickets) is the one primary action at every size. Phones: no Listen in the hero (the Music
      section and the song pill cover listening). Tablets (600px+, upright iPads included) and
      desktop add Listen as secondary. */
   @media (max-width: 599px) {
