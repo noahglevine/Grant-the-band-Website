@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /tickets
 
 Sitemap: https://granttheband.com/sitemap-index.xml

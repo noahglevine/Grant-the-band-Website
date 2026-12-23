@@ -93,3 +93,7 @@ The cover title is **Montserrat Regular (400), all caps**.
 - `cooper-full-band.jpg` and `cooper-crowd.jpg` were not supplied. No full-band or crowd shot from Cooper exists at a usable size, so `89north-full-band.jpg` covers the full-band slot. No crowd photo is available yet.
 - Cooper photos below the 2400px spec: `cooper-noah.jpg` and `cooper-golden-hour.jpg` are 540px, `cooper-horns.jpg` is 1086px. Replace them if the photographer can send originals.
 - Better Talkhouse photos: Noah may supply more.
+
+## /now top card
+
+- `now-studio-tracking-day.jpg` (864x1080, 4:5): /now card for the 12/22/26 Reel "Everyone chill…" (https://www.instagram.com/reel/DhRMNJ0CUiX/). Frame at 6.2 s of Ready/RAW_Studio0504_NotBlamingYou_9x16_v2.mp4 (studio, May 2025), cropped above the burned-in subtitles. Alt: none (decorative; the card's text link names the Reel). Replace weekly with the latest Reel.

@@ -5,7 +5,7 @@ import Wordmark from './Wordmark.astro';
 import ListenButton from './ListenButton.astro';
 import { hero, links } from '../data/site';
 import { showPlaceholders } from '../lib/env';
-import { nextTicketedShow, formatDateParts } from '../lib/shows';
+import { nextTicketedShow, formatDateParts, showSlug } from '../lib/shows';
 
 // Use each loop only if its file is in public/. Until then the posters carry the hero.
 const exists = (p: string) => fs.existsSync(path.join(process.cwd(), 'public', p));
@@ -55,7 +55,7 @@ const ticketDate = ticketed ? formatDateParts(ticketed.date) : null;
     </p>
     <div class="btn-row">
       {ticketed && ticketDate ? (
-        <a class="btn btn--primary hero-shows" href={ticketed.tickets} target="_blank" rel="noopener">
+        <a class="btn btn--primary hero-shows" href={`/tickets?from=site-home&show=${showSlug(ticketed)}`} target="_blank" rel="noopener">
           Get tickets · {ticketDate.month} {ticketDate.day}<span class="visually-hidden">: GRANT the band at {ticketed.venue}, {ticketDate.long} (opens in a new tab)</span>
         </a>
       ) : (
