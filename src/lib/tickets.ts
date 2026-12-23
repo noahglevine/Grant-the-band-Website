@@ -64,7 +64,8 @@ export type Counts = {
 
 // Totals from the stored keys. Keys that don't fit the pattern are ignored.
 export function countKeys(keys: string[]): Counts {
-  const out: Counts = { total: 0, bySource: {}, byShow: {}, byDay: {} };
+  // Every source is listed, at 0 until someone taps it, so an empty count reads as zero, not missing.
+  const out: Counts = { total: 0, bySource: Object.fromEntries([...SOURCES, 'direct'].map((s) => [s, 0])), byShow: {}, byDay: {} };
   for (const key of keys) {
     const [date, source, show] = key.split('/');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') || !source || !show) continue;
