@@ -9,8 +9,10 @@ interface Props {
   utm?: string;
   // In home's swipe row each ticket takes focus, so a keyboard can bring it into view.
   focusable?: boolean;
+  // Where this ticket sits, for the /tickets click count: site-home, site-shows or ig-bio.
+  from?: string;
 }
-const { show, handwritten = false, utm, focusable = false } = Astro.props;
+const { show, handwritten = false, utm, focusable = false, from = 'direct' } = Astro.props;
 // Preview samples have no date yet: show [DATE] placeholders instead.
 const d = show.sample ? null : formatDateParts(show.date);
 const [, mm, dd] = show.sample ? ['', '', ''] : show.date.split('-');
@@ -20,7 +22,9 @@ const time = formatSet(show);
 const doors = show.doors ? formatSet({ ...show, time: show.doors, endTime: undefined }) : '';
 const tag = (u: string | undefined) => (u && utm ? `${u}${u.includes('?') ? '&' : '?'}${utm}` : u);
 const href = tag(show.url);
-const tickets = show.sample ? undefined : tag(show.tickets);
+// "Get tickets" goes through granttheband.com/tickets, which counts the click and sends
+// people on to the ticket page (netlify/functions/tickets.mts).
+const tickets = show.sample || !show.tickets ? undefined : `/tickets?from=${from}&show=${showSlug(show)}`;
 const when = doors ? `doors ${doors}, music ${time}` : time;
 ---
 

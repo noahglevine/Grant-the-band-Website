@@ -8,15 +8,17 @@ interface Props {
   // Home: equal billing. Under 900px the tickets sit in a sideways swipe row (the next one
   // peeking in) with position dots; from 900px, two full tickets per row.
   swipe?: boolean;
+  // Passed to each ticket's "Get tickets" link for the click count.
+  from?: string;
 }
-const { shows, utm, swipe = false } = Astro.props;
+const { shows, utm, swipe = false, from } = Astro.props;
 const isSwipe = swipe && shows.length > 1;
 ---
 
 {isSwipe ? (
   <div class="swipe" data-swipe>
     <ul class="tickets tickets--swipe" aria-label="Upcoming shows">
-      {shows.map((show, i) => <Ticket show={show} handwritten={i === 0} utm={utm} focusable />)}
+      {shows.map((show, i) => <Ticket show={show} handwritten={i === 0} utm={utm} from={from} focusable />)}
     </ul>
     <div class="dots" aria-label="Upcoming shows: position" role="group" hidden>
       {shows.map((_, i) => (
@@ -26,7 +28,7 @@ const isSwipe = swipe && shows.length > 1;
   </div>
 ) : (
   <ul class="tickets">
-    {shows.map((show, i) => <Ticket show={show} handwritten={i === 0} utm={utm} />)}
+    {shows.map((show, i) => <Ticket show={show} handwritten={i === 0} utm={utm} from={from} />)}
   </ul>
 )}
 
